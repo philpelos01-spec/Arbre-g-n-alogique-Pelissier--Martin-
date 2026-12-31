@@ -781,17 +781,31 @@ details.lineage-drawer[open] summary::after {
   margin-top: 4px;
   margin-right: 4px;
   padding: 2px 7px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   color: #172f3d;
   background: #fff6de;
   border: 1px solid #c49a62;
   border-radius: 999px;
   text-decoration: none;
+  opacity: 0.62;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
-.drawer-jump-link:hover {
+.drawer-jump-link:hover,
+.drawer-jump-link:focus-visible {
+  opacity: 1;
   background: #172f3d;
   color: #fff;
+}
+.kpi.kpi-clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.kpi.kpi-clickable:hover,
+.kpi.kpi-clickable:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(32, 63, 75, 0.12);
+  border-color: var(--gold-line);
 }
 
 </style>
@@ -827,6 +841,7 @@ details.lineage-drawer[open] summary::after {
 <button class="btn-secondary" id="nextHit" title="Résultat suivant" type="button">↓</button>
 <button class="btn-secondary" id="clearSearch" type="button">Effacer</button>
 <button class="btn-fs" id="btnFullscreen" title="Basculer en plein écran" type="button">⛶ Plein écran</button>
+<button class="btn-secondary" id="btnPrintPdf" onclick="window.print()" title="Imprimer ou exporter en PDF" type="button">🖨️ Imprimer / PDF</button>
 <span aria-live="polite" id="searchStatus">Explore les 9 chapitres, les tableaux et les actes.</span>
 <div aria-label="Filtrer par statut de source" class="v6-toolbar-extra" role="group">
 <span style="font-weight:700;color:#36455E;">Statut :</span>
@@ -850,12 +865,12 @@ details.lineage-drawer[open] summary::after {
 <a class="sec-top-link" href="#top">↑ Sommaire</a></div>
 <p class="lead">Bienvenue dans notre aventure familiale ! On peut parcourir les générations, retrouver un nom, suivre le voyage vers le Manitoba et découvrir les histoires derrière les dates.</p>
 <div class="kpi-grid">
-<div class="kpi"><div class="val">408</div><div class="lbl">Ancêtres directs recensés (Gén. 0 à 16)</div></div>
-<div class="kpi"><div class="val">Gén. 16</div><div class="lbl">Profondeur max</div></div>
-<div class="kpi"><div class="val">87</div><div class="lbl">Actes vérifiés </div></div>
-<div class="kpi"><div class="val">79</div><div class="lbl">Pistes françaises à compléter<br><span style="font-size:9.5px;font-weight:400;text-transform:none;">inventaire détaillé à établir</span></div></div>
-<div class="kpi"><div class="val">11</div><div class="lbl">Branches Canada (1912)</div></div>
-<div class="kpi"><div class="val">190</div><div class="lbl">Descendants recensés dans les 7 branches chiffrées<br><span style="font-size:9.5px;font-weight:400;text-transform:none;">(générations suivantes ; autres branches à compléter)</span></div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#ascendance" data-kpi-filter="all"><div class="val">408</div><div class="lbl">Ancêtres directs recensés (Gén. 0 à 16)</div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#gen-16"><div class="val">Gén. 16</div><div class="lbl">Profondeur max</div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#ascendance" data-kpi-filter="documente"><div class="val">87</div><div class="lbl">Actes vérifiés </div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#ascendance" data-kpi-filter="completer"><div class="val">79</div><div class="lbl">Pistes françaises à compléter<br><span style="font-size:9.5px;font-weight:400;text-transform:none;">inventaire détaillé à établir</span></div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#canada"><div class="val">11</div><div class="lbl">Branches Canada (1912)</div></div>
+<div class="kpi kpi-clickable" role="button" tabindex="0" data-kpi-target="#albane"><div class="val">190</div><div class="lbl">Descendants recensés dans les 7 branches chiffrées<br><span style="font-size:9.5px;font-weight:400;text-transform:none;">(générations suivantes ; autres branches à compléter)</span></div></div>
 </div>
 <div class="table-wrap">
 <table>
@@ -4731,76 +4746,76 @@ details.lineage-drawer[open] summary::after {
 <th><strong>Gén. 5 :</strong> 4e Génération</th>
 </tr></thead><tbody>
 <tr>
-<td class="col-g0" rowspan="16">Albane PELISSIER<br>(née 25/11/1992, Charenton-le-Pont, 94, FR)<br><br>Ève PELISSIER<br>(née 20/02/1995, Lyon 8e, 69, FR)<br><br>Gatien PELISSIER<br>(né 27/10/1997, Bourgoin-Jallieu, 38, FR)</td>
+<td class="col-g0" rowspan="16">Albane PELISSIER<br>(née 25/11/1992, Charenton-le-Pont, 94, FR)<br><br>Ève PELISSIER<br>(née 20/02/1995, Lyon 8e, 69, FR)<br><br>Gatien PELISSIER<br>(né 27/10/1997, Bourgoin-Jallieu, 38, FR)<br><a href="#option2-tiroirs" class="drawer-jump-link" onclick="openAllLineageDrawers(event)">↳ Voir tous les tiroirs (Gén. 6–16)</a></td>
 <td class="col-g1" rowspan="8">Philippe PELISSIER<br>(né 01/01/1967,<br>Yssingeaux, 43, FR)<br><a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Lignée Pélissier (Gén. 6–16)</a> <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a> <a href="#drawer-montagne" class="drawer-jump-link" onclick="openLineageDrawer('Montagne')">↳ Montagne</a><br><br>Mariés 07/11/1992<br>Charenton-le-Pont (94)<br>Divorcés 29/09/2009</td>
-<td class="col-g2" rowspan="4">Joannès PELISSIER<br>(né 14/02/1942,<br>Le Pertuis, 43, FR)</td>
-<td class="col-g3" rowspan="2">Jean Marie « Pépé de Sardat » PELISSIER<br>(29/07/1909 – ca 2006, Le Pertuis, 43, FR)<br>[m. 31/12/1932, 1925 W 526]</td>
-<td class="col-g4">Antoine PELISSIER (02/04/1882 – 1951, Lavoute, Le Pertuis, 43, FR) [m. 13/05/1908, contrat 04/05/1908 Mᵉ Expérie]</td>
-<td class="col-g5">Jean Michel PELISSIER (03/02/1858 La Voute – 1940 MB, CA) &amp; Marie PERRIN (1860–22/04/1882 La Voute) [m. 25/05/1881, contrat Mᵉ Expérie 01/05/1881]<br>[2e mariage 22/02/1887 Éléonore Gravy, fille d'Antoine Gravy († 10/11/1882 Clermont, St-Hostien) -&gt; Branche Canada]</td>
+<td class="col-g2" rowspan="4">Joannès PELISSIER<br>(né 14/02/1942,<br>Le Pertuis, 43, FR)<br><a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a> <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
+<td class="col-g3" rowspan="2">Jean Marie « Pépé de Sardat » PELISSIER<br>(29/07/1909 – ca 2006, Le Pertuis, 43, FR)<br>[m. 31/12/1932, 1925 W 526]<br><a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a></td>
+<td class="col-g4">Antoine PELISSIER (02/04/1882 – 1951, Lavoute, Le Pertuis, 43, FR) [m. 13/05/1908, contrat 04/05/1908 Mᵉ Expérie] <a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a></td>
+<td class="col-g5">Jean Michel PELISSIER (03/02/1858 La Voute – 1940 MB, CA) &amp; Marie PERRIN (1860–22/04/1882 La Voute) [m. 25/05/1881, contrat Mᵉ Expérie 01/05/1881]<br>[2e mariage 22/02/1887 Éléonore Gravy, fille d'Antoine Gravy († 10/11/1882 Clermont, St-Hostien) -&gt; Branche Canada] <a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a></td>
 </tr>
 <tr>
-<td class="col-g4">Gabrielle Joséphine JOUBERT (26/06/1885 – ca 1967, Le Pertuis, 43, FR) [m. 13/05/1908]</td>
-<td class="col-g5">Jacques JOUBERT (1860–23/01/1886, Le Pertuis) &amp; Marie MIJOLLA (1853 – viv. 13/05/1908, Le Pertuis, 43, FR)</td>
+<td class="col-g4">Gabrielle Joséphine JOUBERT (26/06/1885 – ca 1967, Le Pertuis, 43, FR) [m. 13/05/1908] <a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a></td>
+<td class="col-g5">Jacques JOUBERT (1860–23/01/1886, Le Pertuis) &amp; Marie MIJOLLA (1853 – viv. 13/05/1908, Le Pertuis, 43, FR) <a href="#drawer-pelissier" class="drawer-jump-link" onclick="openLineageDrawer('Pélissier')">↳ Pélissier</a></td>
 </tr>
 <tr>
-<td class="col-g3" rowspan="2">Maria-Reine « Mémé de Sardat » CHALENDAR<br>(15/12/1908 Sardas – ca 2004, Le Pertuis, 43, FR)<br>[m. 31/12/1932, 1925 W 526]</td>
-<td class="col-g4">Claude CHALENDAR (°21/01/1869, Sardas – 1939, Le Pertuis) [acte n° 2 ; m. 06/11/1907]</td>
-<td class="col-g5">Joseph CHALENDAR (07/08/1833 Saint-Hostien – 24/05/1884 Sardas, Le Pertuis) &amp; Agathe Philomène SANOUILLET (06/08/1837 Saint-Julien-du-Pinet – 17/09/1882 Sardas, Le Pertuis) [m. 07/01/1862 Le Pertuis]</td>
+<td class="col-g3" rowspan="2">Maria-Reine « Mémé de Sardat » CHALENDAR<br>(15/12/1908 Sardas – ca 2004, Le Pertuis, 43, FR)<br>[m. 31/12/1932, 1925 W 526]<br><a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
+<td class="col-g4">Claude CHALENDAR (°21/01/1869, Sardas – 1939, Le Pertuis) [acte n° 2 ; m. 06/11/1907] <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
+<td class="col-g5">Joseph CHALENDAR (07/08/1833 Saint-Hostien – 24/05/1884 Sardas, Le Pertuis) &amp; Agathe Philomène SANOUILLET (06/08/1837 Saint-Julien-du-Pinet – 17/09/1882 Sardas, Le Pertuis) [m. 07/01/1862 Le Pertuis] <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
 </tr>
 <tr>
-<td class="col-g4">Marie Annette MASSARD (°30/11/1882, Arvemès/La Vezolle – 1941, Le Pertuis) [acte n° 29 ; m. 06/11/1907]</td>
-<td class="col-g5">André MASSARD (11/08/1833 Les Granges, Rosières – 31/12/1913 Le Pertuis) &amp;<br>Reine PERSI dite JÉREI / Rose PERCY (06/01/1840 Yssingeaux – 06/12/1916 Le Pertuis)<br>[m. 20/10/1863 Bessamorel, acte n° 6]</td>
+<td class="col-g4">Marie Annette MASSARD (°30/11/1882, Arvemès/La Vezolle – 1941, Le Pertuis) [acte n° 29 ; m. 06/11/1907] <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
+<td class="col-g5">André MASSARD (11/08/1833 Les Granges, Rosières – 31/12/1913 Le Pertuis) &amp;<br>Reine PERSI dite JÉREI / Rose PERCY (06/01/1840 Yssingeaux – 06/12/1916 Le Pertuis)<br>[m. 20/10/1863 Bessamorel, acte n° 6] <a href="#drawer-chalendar" class="drawer-jump-link" onclick="openLineageDrawer('Chalendar')">↳ Chalendar</a></td>
 </tr>
 <tr>
-<td class="col-g2" rowspan="4">Antoinette MONTAGNE<br>(née 28/04/1941,<br>Saint-Hostien, 43, FR)</td>
-<td class="col-g3" rowspan="2">Jacques Pierre MONTAGNE<br>(09/07/1905 Giband, St-Hostien<br>– 01/11/1996 St-Hostien, 43, FR)<br>[m. 24/10/1935]</td>
-<td class="col-g4">André MONTAGNE<br>(né 20/10/1879–1948, Giband,<br>Saint-Hostien, 43, FR)<br>[m. 06/07/1904]</td>
-<td class="col-g5">Jacques MONTAGNE (1841–1920, Giband) &amp; Marie dite Reine JAMOND (1844–1915)<br>[Cultivateurs à Giband, St-Hostien, 43, FR]</td>
+<td class="col-g2" rowspan="4">Antoinette MONTAGNE<br>(née 28/04/1941,<br>Saint-Hostien, 43, FR)<br><a href="#drawer-montagne" class="drawer-jump-link" onclick="openLineageDrawer('Montagne')">↳ Montagne</a> <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
+<td class="col-g3" rowspan="2">Jacques Pierre MONTAGNE<br>(09/07/1905 Giband, St-Hostien<br>– 01/11/1996 St-Hostien, 43, FR)<br>[m. 24/10/1935]<br><a href="#drawer-montagne" class="drawer-jump-link" onclick="openLineageDrawer('Montagne')">↳ Montagne</a></td>
+<td class="col-g4">André MONTAGNE<br>(né 20/10/1879–1948, Giband,<br>Saint-Hostien, 43, FR)<br>[m. 06/07/1904] <a href="#drawer-montagne" class="drawer-jump-link" onclick="openLineageDrawer('Montagne')">↳ Montagne</a></td>
+<td class="col-g5">Jacques MONTAGNE (1841–1920, Giband) &amp; Marie dite Reine JAMOND (1844–1915)<br>[Cultivateurs à Giband, St-Hostien, 43, FR] <a href="#drawer-montagne" class="drawer-jump-link" onclick="openLineageDrawer('Montagne')">↳ Montagne</a></td>
 </tr>
 <tr>
-<td class="col-g4">Marie Sophie Rosa RICHAUD<br>(née 23/11/1880–1956, Monchany,<br>Saint-Julien-Chapteuil, 43, FR)</td>
-<td class="col-g5">Pierre RICHAUD &amp; Sophie RICHAUD<br>[Cultivateurs à Monchany, St-Julien-Chapteuil, 43, FR]</td>
+<td class="col-g4">Marie Sophie Rosa RICHAUD<br>(née 23/11/1880–1956, Monchany,<br>Saint-Julien-Chapteuil, 43, FR) <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
+<td class="col-g5">Pierre RICHAUD &amp; Sophie RICHAUD<br>[Cultivateurs à Monchany, St-Julien-Chapteuil, 43, FR] <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
 </tr>
 <tr>
-<td class="col-g3" rowspan="2">Marie Louise RICHAUD<br>(27/06/1912 La Chapuze, St-Julien-Ch.<br>– 21/09/1975 St-Hostien, 43, FR)<br>[acte n° 27 du 28/06/1912]</td>
-<td class="col-g4">Pierre Joseph RICHAUD (°12/08/1872, Le Frayse, St-Julien-Chapteuil) [m. 09/04/1902]</td>
-<td class="col-g5">Jean Antoine RICHAUD (1841–1913) &amp; Marie "Rosalie" ARMAND (05/02/1852 Boussoulet, Champclause – 13/04/1913 Le Fraisse, St-Julien-Chapteuil) [m. 12/06/1871]</td>
+<td class="col-g3" rowspan="2">Marie Louise RICHAUD<br>(27/06/1912 La Chapuze, St-Julien-Ch.<br>– 21/09/1975 St-Hostien, 43, FR)<br>[acte n° 27 du 28/06/1912]<br><a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
+<td class="col-g4">Pierre Joseph RICHAUD (°12/08/1872, Le Frayse, St-Julien-Chapteuil) [m. 09/04/1902] <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
+<td class="col-g5">Jean Antoine RICHAUD (1841–1913) &amp; Marie "Rosalie" ARMAND (05/02/1852 Boussoulet, Champclause – 13/04/1913 Le Fraisse, St-Julien-Chapteuil) [m. 12/06/1871] <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
 </tr>
 <tr>
-<td class="col-g4">Alvina Antonia BAYLE (°12/05/1880, La Chapuze, St-Julien-Chapteuil) [m. 09/04/1902]</td>
-<td class="col-g5">Auguste BAYLE († 14/03/1901) &amp; Mariannette LOUBET [La Chapuze, St-Julien-Chapteuil]</td>
+<td class="col-g4">Alvina Antonia BAYLE (°12/05/1880, La Chapuze, St-Julien-Chapteuil) [m. 09/04/1902] <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
+<td class="col-g5">Auguste BAYLE († 14/03/1901) &amp; Mariannette LOUBET [La Chapuze, St-Julien-Chapteuil] <a href="#drawer-richaud" class="drawer-jump-link" onclick="openLineageDrawer('Richaud')">↳ Richaud</a></td>
 </tr>
 <tr>
 <td class="col-g1" rowspan="8">Sabine MARTIN<br>(née 18/08/1967,<br>Clermont-Ferrand, 63, FR)<br><a href="#drawer-martin" class="drawer-jump-link" onclick="openLineageDrawer('Martin')">↳ Lignée Martin (Gén. 6–16)</a> <a href="#drawer-enjolras" class="drawer-jump-link" onclick="openLineageDrawer('Enjolras')">↳ Enjolras (implexe)</a></td>
-<td class="col-g2" rowspan="4">René MARTIN<br>(07/08/1943 Lanarce, 07<br>– 12/07/2026 Pont-du-Château, 63)</td>
-<td class="col-g3" rowspan="2">Albert Marius Auguste MARTIN<br>(né 04/07/1900,<br>Lafarre, 43, FR)</td>
-<td class="col-g4" rowspan="2">Marie Léon Alphonse MARTIN (19/10/1860 – 1942)<br>× Maria BERTRAND (03/11/1864 Lachapelle-Graillouse)<br>[m. 24/06/1885, Lafarre, acte n° 2 — 6 enfants]</td>
-<td class="col-g5"><br>Baptiste BERTRAND (1834–1905) × Rosalie SOULIOL (1841–1884)</td>
+<td class="col-g2" rowspan="4">René MARTIN<br>(07/08/1943 Lanarce, 07<br>– 12/07/2026 Pont-du-Château, 63)<br><a href="#drawer-martin" class="drawer-jump-link" onclick="openLineageDrawer('Martin')">↳ Martin</a> <a href="#drawer-menut" class="drawer-jump-link" onclick="openLineageDrawer('Menut')">↳ Menut</a></td>
+<td class="col-g3" rowspan="2">Albert Marius Auguste MARTIN<br>(né 04/07/1900,<br>Lafarre, 43, FR)<br><a href="#drawer-martin" class="drawer-jump-link" onclick="openLineageDrawer('Martin')">↳ Martin</a></td>
+<td class="col-g4" rowspan="2">Marie Léon Alphonse MARTIN (19/10/1860 – 1942)<br>× Maria BERTRAND (03/11/1864 Lachapelle-Graillouse)<br>[m. 24/06/1885, Lafarre, acte n° 2 — 6 enfants] <a href="#drawer-martin" class="drawer-jump-link" onclick="openLineageDrawer('Martin')">↳ Martin</a></td>
+<td class="col-g5"><br>Baptiste BERTRAND (1834–1905) × Rosalie SOULIOL (1841–1884) <a href="#drawer-martin" class="drawer-jump-link" onclick="openLineageDrawer('Martin')">↳ Martin</a></td>
 </tr>
 <tr>
 <td class="col-g5"></td>
 </tr>
 <tr>
-<td class="col-g3" rowspan="2">Ernestine Marie MENUT<br>(10/07/1903 Vielprat –<br>13/03/1994 St-Paul-de-Tartas, 43, FR)</td>
-<td class="col-g4" rowspan="2">Florentin Ambroise Prosper MENUT (05/06/1867 – 1953)<br>× Marie Victorine ENJOLRAS (03/11/1868 Lespéron – 01/04/1953 Barges)<br>[m. 05/10/1892, St-Paul-de-Tartas, 6 E 241/9 ; n. Ernestine 10/07/1903]</td>
-<td class="col-g5">Jean-Baptiste MENUT (09/10/1828 – 23/03/1870) × Marie Eliza Adélaïde ENJOLRAS (18/11/1841 – 13/03/1924)<br>Adrien ENJOLRAS (1835 – 31/10/1869) × Anne Marie Mathilde GOURJON (1841–1906)<br>(sources : AD43 et piste Geneanet à confirmer)</td>
+<td class="col-g3" rowspan="2">Ernestine Marie MENUT<br>(10/07/1903 Vielprat –<br>13/03/1994 St-Paul-de-Tartas, 43, FR)<br><a href="#drawer-menut" class="drawer-jump-link" onclick="openLineageDrawer('Menut')">↳ Menut</a></td>
+<td class="col-g4" rowspan="2">Florentin Ambroise Prosper MENUT (05/06/1867 – 1953)<br>× Marie Victorine ENJOLRAS (03/11/1868 Lespéron – 01/04/1953 Barges)<br>[m. 05/10/1892, St-Paul-de-Tartas, 6 E 241/9 ; n. Ernestine 10/07/1903] <a href="#drawer-menut" class="drawer-jump-link" onclick="openLineageDrawer('Menut')">↳ Menut</a></td>
+<td class="col-g5">Jean-Baptiste MENUT (09/10/1828 – 23/03/1870) × Marie Eliza Adélaïde ENJOLRAS (18/11/1841 – 13/03/1924)<br>Adrien ENJOLRAS (1835 – 31/10/1869) × Anne Marie Mathilde GOURJON (1841–1906)<br>(sources : AD43 et piste Geneanet à confirmer) <a href="#drawer-menut" class="drawer-jump-link" onclick="openLineageDrawer('Menut')">↳ Menut</a></td>
 </tr>
 <tr>
 <td class="col-g5"></td>
 </tr>
 <tr>
-<td class="col-g2" rowspan="4">Lucette ENJOLRAS<br>(née 26/03/1943,<br>Freycenet, Arlempdes, 43, FR)</td>
-<td class="col-g3" rowspan="2">Pierre Marius ENJOLRAS<br>(18/10/1910 – 2006,<br>Freycenet, Arlempdes, 43, FR)</td>
-<td class="col-g4" rowspan="2">Vincent Pierre Marius Hippolyte ENJOLRAS (1883–1954)<br>× Marie Virginie Justine ENJOLRAS (14/04/1887 – 07/11/1963)<br>[m. 02/02/1910 Coucouron, AD07 4 E 2834 08 acte 1 vue 3/16]</td>
-<td class="col-g5"><span class="couple-tag">Louis ENJOLRAS × Marie LIABEUF</span> (Arlempdes)<br>Bruno ENJOLRAS (†avant 1910) × Célestine BONHOMME (Coucouron)</td>
+<td class="col-g2" rowspan="4">Lucette ENJOLRAS<br>(née 26/03/1943,<br>Freycenet, Arlempdes, 43, FR)<br><a href="#drawer-enjolras" class="drawer-jump-link" onclick="openLineageDrawer('Enjolras')">↳ Enjolras</a> <a href="#drawer-besson" class="drawer-jump-link" onclick="openLineageDrawer('Besson')">↳ Besson</a></td>
+<td class="col-g3" rowspan="2">Pierre Marius ENJOLRAS<br>(18/10/1910 – 2006,<br>Freycenet, Arlempdes, 43, FR)<br><a href="#drawer-enjolras" class="drawer-jump-link" onclick="openLineageDrawer('Enjolras')">↳ Enjolras</a></td>
+<td class="col-g4" rowspan="2">Vincent Pierre Marius Hippolyte ENJOLRAS (1883–1954)<br>× Marie Virginie Justine ENJOLRAS (14/04/1887 – 07/11/1963)<br>[m. 02/02/1910 Coucouron, AD07 4 E 2834 08 acte 1 vue 3/16] <a href="#drawer-enjolras" class="drawer-jump-link" onclick="openLineageDrawer('Enjolras')">↳ Enjolras</a></td>
+<td class="col-g5"><span class="couple-tag">Louis ENJOLRAS × Marie LIABEUF</span> (Arlempdes)<br>Bruno ENJOLRAS (†avant 1910) × Célestine BONHOMME (Coucouron) <a href="#drawer-enjolras" class="drawer-jump-link" onclick="openLineageDrawer('Enjolras')">↳ Enjolras</a></td>
 </tr>
 <tr>
 <td class="col-g5"></td>
 </tr>
 <tr>
-<td class="col-g3" rowspan="2">Baptistine Louise S. L. BESSON<br>(13/04/1915 – 1993,<br>Freycenet, Arlempdes, 43, FR)</td>
-<td class="col-g4" rowspan="2">Victor BESSON (24/02/1861 Le Puy – 1940 Arlempdes)<br>× Marie Victoire LIABEUF (08/06/1869 Le Suc – 23/04/1915 Freycenet, 10 j. après naissance)<br>[m. 05/11/1890 Arlempdes ; n. Baptistine 13/04/1915, 1925 W 27 acte 5  — piste Geneanet à confirmer]</td>
-<td class="col-g5">Pierre BESSON (1826–1877) × Marie BRUCHET (1820 – après 1890)<br>Pierre LIABEUF (1836 – après 1902) × Anne Marie ARCIS (1849 – après 1902)<br>(piste Geneanet à confirmer aux AD43)</td>
+<td class="col-g3" rowspan="2">Baptistine Louise S. L. BESSON<br>(13/04/1915 – 1993,<br>Freycenet, Arlempdes, 43, FR)<br><a href="#drawer-besson" class="drawer-jump-link" onclick="openLineageDrawer('Besson')">↳ Besson</a></td>
+<td class="col-g4" rowspan="2">Victor BESSON (24/02/1861 Le Puy – 1940 Arlempdes)<br>× Marie Victoire LIABEUF (08/06/1869 Le Suc – 23/04/1915 Freycenet, 10 j. après naissance)<br>[m. 05/11/1890 Arlempdes ; n. Baptistine 13/04/1915, 1925 W 27 acte 5  — piste Geneanet à confirmer] <a href="#drawer-besson" class="drawer-jump-link" onclick="openLineageDrawer('Besson')">↳ Besson</a></td>
+<td class="col-g5">Pierre BESSON (1826–1877) × Marie BRUCHET (1820 – après 1890)<br>Pierre LIABEUF (1836 – après 1902) × Anne Marie ARCIS (1849 – après 1902)<br>(piste Geneanet à confirmer aux AD43) <a href="#drawer-besson" class="drawer-jump-link" onclick="openLineageDrawer('Besson')">↳ Besson</a></td>
 </tr>
 <tr>
 <td class="col-g5"></td>
@@ -5404,6 +5419,39 @@ function openLineageDrawer(lineageName) {
       visible.forEach(function(d) { d.open = !anyOpen; });
     });
   }
+  window.openAllLineageDrawers = function(ev) {
+    if (ev) ev.preventDefault();
+    filterButtons.forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-lineage-filter") === "all");
+    });
+    drawers.forEach(function(d) {
+      d.style.display = "";
+      d.open = true;
+    });
+    var wrap = document.getElementById("option2-tiroirs");
+    if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  document.querySelectorAll(".kpi.kpi-clickable").forEach(function(kpi) {
+    function activateKpi() {
+      var targetSel = kpi.getAttribute("data-kpi-target");
+      var filterVal = kpi.getAttribute("data-kpi-filter");
+      if (filterVal) {
+        var chip = document.querySelector('[data-status-filter="' + filterVal + '"]');
+        if (chip) chip.click();
+      }
+      if (targetSel) {
+        var targetEl = document.querySelector(targetSel);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    kpi.addEventListener("click", activateKpi);
+    kpi.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activateKpi();
+      }
+    });
+  });
 })();
 </script>
 </section></main><script>
@@ -5550,6 +5598,92 @@ function openLineageDrawer(lineageName) {
   }
 })();
 </script>
-<footer>La grande aventure des familles Pélissier &amp; Martin — Édition Famille (V12)</footer>
+<div id="ipadNotesBox" aria-label="Carnet de notes familiales">
+<h3>📓 Mon carnet de notes familiales</h3>
+<p>Sauvegardé automatiquement sur cet iPad via <code>localStorage</code> (aucun envoi externe).</p>
+<div class="ipad-notes-toolbar">
+<button id="btnCopyIpadNotes" type="button">📋 Copier les notes</button>
+<button class="secondary" id="btnClearIpadNotes" type="button">🗑️ Effacer les notes</button>
+<span id="ipadNotesStatus" style="font-size:12.5px;color:#315f69;font-weight:600;"></span>
+</div>
+<label class="note-field"><span>Remarques sur les actes &amp; archives (43 / 07)</span>
+<textarea id="notesArchives" placeholder="Ex. Vérifier l'acte de mariage de 1908, numéros de vues…"></textarea>
+</label>
+<label class="note-field"><span>Pistes Canada &amp; cousins (Manitoba, Ontario, Québec, BC)</span>
+<textarea id="notesCanada" placeholder="Ex. Contacts Branche 7 (Brouzes / Boissonneault), photos…"></textarea>
+</label>
+</div>
+<script>
+(function() {
+  var fields = ["notesArchives", "notesCanada"];
+  var statusEl = document.getElementById("ipadNotesStatus");
+  var copyBtn = document.getElementById("btnCopyIpadNotes");
+  var clearBtn = document.getElementById("btnClearIpadNotes");
+  var storageKey = "pelissier_martin_v12_ipad_notes_v1";
+
+  function loadNotes() {
+    try {
+      var raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      fields.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && typeof data[id] === "string") el.value = data[id];
+      });
+    } catch (e) {}
+  }
+
+  function saveNotes() {
+    try {
+      var data = {};
+      fields.forEach(function(id) {
+        var el = document.getElementById(id);
+        data[id] = el ? el.value : "";
+      });
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      if (statusEl) statusEl.textContent = "Enregistré sur cet iPad.";
+    } catch (e) {}
+  }
+
+  loadNotes();
+  fields.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", saveNotes);
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function() {
+      var text = fields.map(function(id) {
+        var el = document.getElementById(id);
+        var label = el && el.previousElementSibling ? el.previousElementSibling.textContent : id;
+        return label + "\n" + (el ? el.value : "");
+      }).join("\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (statusEl) statusEl.textContent = "Notes copiées dans le presse-papiers.";
+        }).catch(function() {
+          if (statusEl) statusEl.textContent = "Copie indisponible sur ce navigateur.";
+        });
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function() {
+      fields.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      try { localStorage.removeItem(storageKey); } catch (e) {}
+      if (statusEl) statusEl.textContent = "Notes effacées.";
+    });
+  }
+})();
+</script>
+<footer id="footer-end">La grande aventure des familles Pélissier &amp; Martin — Édition Famille (V12)</footer>
+<div class="float-nav-arrows"><a class="go-to-bottom" href="#footer-end">↓ Bas</a></div>
+<div class="float-summary-arrow"><a class="go-to-summary" href="#top">↑ Sommaire</a></div>
+<div class="float-nav-arrows"><a class="go-to-bottom" href="#footer-end">↓ Bas</a></div>
+<div class="float-summary-arrow"><a class="go-to-summary" href="#top">↑ Sommaire</a></div>
 </body>
 </html>
